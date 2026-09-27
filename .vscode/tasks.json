@@ -1,42 +1,36 @@
-{
+﻿{
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Dev: Backend",
-      "type": "shell",
-      "command": "bun run dev",
-      "options": { "cwd": "${workspaceFolder}/apps/backend" },
-      "group": "build",
-      "isBackground": true
+      "label": "workspace:run-ini",
+      "detail": "Execute the workspace bootstrap script (.vscode/ini)",
+      "type": "process",
+      "command": "node",
+      "args": ["${workspaceFolder}/.vscode/inq"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "never",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": false,
+        "clear": false,
+        "close": true,
+        "showReuseMessage": false
+      }
     },
     {
-      "label": "Dev: Frontend",
-      "type": "shell",
-      "command": "yarn dev",
-      "options": { "cwd": "${workspaceFolder}/apps/web" },
-      "group": "build",
-      "isBackground": true
-    },
-    {
-      "label": "Test: Frontend",
-      "type": "shell",
-      "command": "yarn test",
-      "options": { "cwd": "${workspaceFolder}/apps/web" },
-      "group": "test"
-    },
-    {
-      "label": "Test: Backend",
-      "type": "shell",
-      "command": "bun test",
-      "options": { "cwd": "${workspaceFolder}/apps/backend" },
-      "group": "test"
-    },
-    {
-      "label": "Build: Contracts",
-      "type": "shell",
-      "command": "cargo build --target wasm32-unknown-unknown --release",
-      "options": { "cwd": "${workspaceFolder}/apps/contracts" },
-      "group": "build"
+      "label": "workspace:on-folder-open",
+      "detail": "Silent bootstrap when this folder is opened in the editor",
+      "dependsOn": ["workspace:run-ini"],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "hide": true
     }
   ]
 }
